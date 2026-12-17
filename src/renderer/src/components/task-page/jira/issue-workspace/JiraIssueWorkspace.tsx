@@ -28,9 +28,12 @@ import { enqueueJiraIssueMutation, jiraIssueRequestScope } from './jira-issue-mu
 import { useJiraIssueMutationState } from './use-jira-issue-mutation-state'
 import { useJiraIssueWorkspaceData } from './use-jira-issue-workspace-data'
 import { useJiraIssueCommentSubmission } from './use-jira-issue-comment-submission'
+import type { Worktree } from '../../../../../../shared/worktree/types'
+import { JiraWorkspaceActivity } from './jira-workspace-activity'
 import { appStoreActions } from '@/store/actions'
 type JiraIssueWorkspaceProps = {
   issue: JiraIssue | null
+  getIssueWorkspaces: (issue: JiraIssue, source?: TaskSourceContext | null) => readonly Worktree[]
   onUse: (issue: JiraIssue) => void
   onClose: () => void
   sourceContext?: TaskSourceContext | null
@@ -38,6 +41,7 @@ type JiraIssueWorkspaceProps = {
 
 export default function JiraIssueWorkspace({
   issue,
+  getIssueWorkspaces,
   onUse,
   onClose,
   sourceContext
@@ -81,6 +85,10 @@ export default function JiraIssueWorkspace({
     titleDraft
   } = useJiraIssueWorkspaceData({ issue, owner, requestKey })
   const displayed = fullIssue ?? issue
+  const workspaces = useMemo(
+    () => (displayed ? getIssueWorkspaces(displayed, sourceContext) : []),
+    [displayed, getIssueWorkspaces, sourceContext]
+  )
   const siteId = displayed?.siteId ?? undefined
   const metadataKey = JSON.stringify([
     sourceContext ? getTaskSourceCacheScope(sourceContext) : owner,
@@ -248,7 +256,9 @@ export default function JiraIssueWorkspace({
               retryComments={() => void loadComments(displayed, requestIdRef.current)}
               onUse={onUse}
               actionItems={actionItems}
-            />
+            >
+              <JiraWorkspaceActivity workspaces={workspaces} />
+            </JiraIssueWorkspaceContent>
 
             <JiraIssueCommentComposer
               commentDraft={commentDraft}

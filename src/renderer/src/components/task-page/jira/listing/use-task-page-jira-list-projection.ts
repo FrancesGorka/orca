@@ -49,12 +49,10 @@ export function useTaskPageJiraListProjection(model: TaskPageLinearBoardModel) {
     [linearAttachmentWorkspaces]
   )
   const getJiraIssueWorkspaces = useCallback(
-    (issue: Parameters<typeof findJiraIssueWorkspaceAttachmentsInIndex>[1]) =>
-      findJiraIssueWorkspaceAttachmentsInIndex(
-        jiraIssueAttachmentIndex,
-        issue,
-        jiraTaskSourceContext
-      ),
+    (
+      issue: Parameters<typeof findJiraIssueWorkspaceAttachmentsInIndex>[1],
+      sourceContext = jiraTaskSourceContext
+    ) => findJiraIssueWorkspaceAttachmentsInIndex(jiraIssueAttachmentIndex, issue, sourceContext),
     [jiraIssueAttachmentIndex, jiraTaskSourceContext]
   )
   const linkedJiraIssueRefs = useMemo(

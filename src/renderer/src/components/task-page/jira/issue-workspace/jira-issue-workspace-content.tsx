@@ -32,7 +32,8 @@ export function JiraIssueWorkspaceContent({
   commentsLoading,
   retryComments,
   onUse,
-  actionItems
+  actionItems,
+  children
 }: {
   displayed: JiraIssue
   imageTarget: RuntimeClientTarget
@@ -49,14 +50,15 @@ export function JiraIssueWorkspaceContent({
   retryComments: () => void
   onUse: (issue: JiraIssue) => void
   actionItems: JiraIssueWorkspaceAction[]
+  children?: React.ReactNode
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
   const titleFieldId = useId()
   const labelsFieldId = useId()
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_228px]">
-      <div className="min-h-0 overflow-y-auto scrollbar-sleek">
+    <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto scrollbar-sleek xl:grid-cols-[minmax(0,1fr)_228px]">
+      <div className="xl:min-h-0 xl:overflow-y-auto scrollbar-sleek">
         <section className="border-b border-border/40 px-4 py-4">
           <div className="grid gap-2">
             <label htmlFor={titleFieldId} className="text-[11px] font-medium text-muted-foreground">
@@ -215,7 +217,7 @@ export function JiraIssueWorkspaceContent({
         </section>
       </div>
 
-      <aside className="border-t border-border/50 bg-muted/20 px-3 py-3 xl:border-l xl:border-t-0">
+      <aside className="border-t border-border/50 bg-muted/20 px-3 py-3 xl:overflow-y-auto scrollbar-sleek xl:border-l xl:border-t-0">
         <Button
           onClick={() => onUse(displayed)}
           className="mb-3 w-full justify-center gap-2 sm:hidden"
@@ -245,6 +247,7 @@ export function JiraIssueWorkspaceContent({
             )
           })}
         </div>
+        {children}
       </aside>
     </div>
   )

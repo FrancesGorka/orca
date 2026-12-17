@@ -259,6 +259,7 @@ export function TaskPageJiraContent({
         </RailPageScroll>
         <JiraIssueWorkspace
           issue={selectedJiraIssue}
+          getIssueWorkspaces={getJiraIssueWorkspaces}
           onUse={handleUseJiraItem}
           onClose={closeTaskDetailPage}
           sourceContext={jiraDetailSourceContext}

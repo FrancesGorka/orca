@@ -28965,6 +28965,11 @@
       "optionalEmail": "Atlassian email (optional for scoped tokens)"
     },
     "workspace": {
+      "activity": "Workspace activity",
+      "noneLinked": "No linked workspaces.",
+      "agentUpdate": "Agent update: {{message}}",
+      "note": "Workspace note: {{note}}",
+      "noUpdate": "No agent update or workspace note.",
       "startAnother": "Start new workspace",
       "empty": "Link a Jira issue to a workspace, or choose another view.",
       "openFailed": "Unable to open the workspace linked to this Jira issue.",

@@ -40,10 +40,13 @@ export function useWorkspaceReferenceDetails(
   workspace: Worktree,
   repo: Repo | undefined,
   review: WorktreeCardPrDisplay | null,
-  hoverOpen: boolean
+  hoverOpen: boolean,
+  observedRuntimeVersion?: string
 ): WorkspaceReferenceDetailsMap {
   const hasReferences = hasWorkspaceAttachments(workspace)
-  const runtimeVersion = hasReferences ? getWorkspaceReferenceRuntimeVersion(workspace, repo) : ''
+  const runtimeVersion =
+    observedRuntimeVersion ??
+    (hasReferences ? getWorkspaceReferenceRuntimeVersion(workspace, repo) : '')
   // Its WSL host is off: show what is cached as last known, and don't ask the host.
   const hostOff = useWslHostOffForRepo(hasReferences ? repo : undefined)
   const requests = useMemo((): readonly ReferenceRequest[] => {

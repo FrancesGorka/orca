@@ -161,7 +161,13 @@ export function StoreBackedWorkspace({ initial }: { initial: JiraIssue }): React
   }, [])
   return (
     <TooltipProvider>
-      <JiraIssueWorkspace issue={issue} sourceContext={source} onUse={vi.fn()} onClose={vi.fn()} />
+      <JiraIssueWorkspace
+        issue={issue}
+        getIssueWorkspaces={() => []}
+        sourceContext={source}
+        onUse={vi.fn()}
+        onClose={vi.fn()}
+      />
     </TooltipProvider>
   )
 }
